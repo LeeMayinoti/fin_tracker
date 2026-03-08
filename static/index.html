@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTrack | Premium Finance Manager</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-wallet"></i>
+                <span>FinTrack</span>
+            </div>
+            <nav>
+                <ul>
+                    <li class="active"><a href="#"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                    <li><a href="#" id="nav-transactions"><i class="fas fa-exchange-alt"></i> Transactions</a></li>
+                    <li><a href="#" id="nav-budgets"><i class="fas fa-piggy-bank"></i> Budget Settings</a></li>
+                    <li><a href="#"><i class="fas fa-robot"></i> AI Advisor</a></li>
+                    <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <div class="header-title">
+                    <h1>Dashboard</h1>
+                    <p>Welcome back, track your expenses easily.</p>
+                </div>
+                <div class="user-profile">
+                    <button id="add-transaction-btn" class="btn-primary">
+                        <i class="fas fa-plus"></i> Add Transaction
+                    </button>
+                    <div class="avatar">LM</div>
+                </div>
+            </header>
+
+            <!-- AI Insight Section -->
+            <section id="ai-insight-section" class="insight-container">
+                <div id="ai-insight-card" class="insight-card glass">
+                    <div class="insight-icon"><i class="fas fa-robot"></i></div>
+                    <div class="insight-content">
+                        <h3>AI Advisor Insight</h3>
+                        <p id="insight-text">Crunching your financial data to find hidden wealth patterns...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats Overview -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h3>Total Balance</h3>
+                        <p class="amount" id="total-balance">$0.00</p>
+                    </div>
+                    <div class="stat-icon balance">
+                        <i class="fas fa-university"></i>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h3>Total Expenses</h3>
+                        <p class="amount" id="total-expenses">$0.00</p>
+                    </div>
+                    <div class="stat-icon expense">
+                        <i class="fas fa-arrow-down"></i>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h3>Transactions Count</h3>
+                        <p class="amount" id="txn-count">0</p>
+                    </div>
+                    <div class="stat-icon count">
+                        <i class="fas fa-list-ul"></i>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section class="charts-grid">
+                <div class="chart-card glass">
+                    <h3>Spending Breakdown</h3>
+                    <div class="chart-container">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card glass">
+                    <h3>Spending Trend</h3>
+                    <div class="chart-container">
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Category Breakdown / Leaderboard -->
+            <section class="pulse-section">
+                <div class="section-header">
+                    <h2>Category Pulse</h2>
+                    <p class="subtitle">Budget usage vs. Thresholds</p>
+                </div>
+                <div id="category-pulse-grid" class="pulse-grid">
+                    <!-- Progress cards will be generated here -->
+                </div>
+            </section>
+
+            <!-- Transaction List Section -->
+
+            <div class="table-container glass">
+                <table id="transactions-table">
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Description</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactions-tbody">
+                        <!-- Transactions will be loaded here -->
+                    </tbody>
+                </table>
+                <div id="loader" class="loader-container">
+                    <div class="loader"></div>
+                </div>
+            </div>
+            </section>
+        </main>
+    </div>
+ <!-- Modal for Adding/Editing Transaction -->
+    <!-- Modal for Adding/Editing Transaction -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <div class="modal glass">
+            <div class="modal-header">
+                <h2 id="modal-title">Add Transaction</h2>
+                <button id="close-modal" class="btn-icon"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="transaction-form">
+                <input type="hidden" id="transaction-id">
+                <div class="form-group">
+                    <label for="amount">Amount ($)</label>
+                    <input type="number" id="amount" step="0.01" required placeholder="0.00">
+                </div>
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        <option value="Housing">Housing</option>
+                        <option value="Utilities">Utilities</option>
+                        <option value="Groceries">Groceries</option>
+                        <option value="Dining Out">Dining Out</option>
+                        <option value="Transport">Transport</option>
+                        <option value="Health & Medical">Health & Medical</option>
+                        <option value="Education">Education</option>
+                        <option value="Debt Repayment">Debt Repayment</option>
+                        <option value="Savings">Savings</option>
+                        <option value="Entertainment">Entertainment</option>
+                    </select>
+
+
+                </div>
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <input type="text" id="description" placeholder="e.g. Lunch at McD, Monthly Rent">
+                </div>
+                <div class="form-actions">
+                    <button type="button" id="cancel-btn" class="btn-secondary">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Transaction</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Budget Settings -->
+    <div id="budget-modal-overlay" class="modal-overlay hidden">
+        <div class="modal glass">
+            <div class="modal-header">
+                <h2>Category Thresholds</h2>
+                <button id="close-budget-modal" class="btn-icon"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="budget-list" class="budget-settings-list">
+                <!-- Budget inputs will be generated here -->
+            </div>
+            <div class="form-actions" style="margin-top: 2rem;">
+                <button id="save-budgets-btn" class="btn-primary" style="width: 100%; justify-content: center;">Update
+                    All Budgets</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+
+</body>
+
+</html>

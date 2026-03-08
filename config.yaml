@@ -1,0 +1,15 @@
+chat:
+  quick_prompts:
+    Proposal-agent:
+      - "Which proposals used sharepoint"
+      - "Which proposals were won"
+      - "Which proposal did we use powerBI as the techstack "
+memory:
+  dbs:
+    - db_id: db-0001
+      domain_config:
+        display_name: Main app user memories
+    - db_id: db-0002
+      domain_config:
+        display_name: Support flow user memories
+
